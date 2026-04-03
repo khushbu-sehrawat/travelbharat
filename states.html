@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>States - TravelBharat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<input type="text" id="search" placeholder="Search place..." onkeyup="searchPlace()">
+    <h1>Select a Place</h1>
+
+    <!-- Haryana -->
+    <h2>Haryana</h2>
+<button class="place" onclick="go('Kurukshetra')">Kurukshetra</button>
+<button class="place" onclick="go('Panipat')">Panipat</button>
+<button class="place" onclick="go('Gurgaon')">Gurgaon</button>
+<!--Rajasthan-->
+<h2>Rajasthan</h2>
+<button class="place" onclick="go('Jaipur')">Jaipur</button>
+<button class="place" onclick="go('Udaipur')">Udaipur</button>
+<h2>Delhi</h2>
+<button class="place" onclick="go('Delhi')">Delhi</button>
+
+<h2>Himachal Pradesh</h2>
+<button class="place" onclick="go('Shimla')">Shimla</button>
+<button class="place" onclick="go('Manali')">Manali</button>
+
+<h2>Punjab</h2>
+<button class="place" onclick="go('Amritsar')">Amritsar</button>
+    <script>
+        function go(place) {
+            localStorage.setItem("place", place);
+            window.location.href = "details.html";
+        }
+        function searchPlace() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let places = document.getElementsByClassName("place");
+
+    for (let i = 0; i < places.length; i++) {
+        let text = places[i].innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            places[i].style.display = "inline-block";
+        } else {
+            places[i].style.display = "none";
+        }
+    }
+}
+    </script>
+
+</body>
+
+</html>
